@@ -1,0 +1,373 @@
+/**
+ * TRAINING HUB STYLES
+ * Spotify Integration + Faceit Launch + Training Maps
+ */
+
+.training-hub-section {
+    position: relative;
+    padding: var(--spacing-xl) 0;
+    overflow: hidden;
+}
+
+.training-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+}
+
+/* Spotify Player Card - Монохромный стиль */
+.spotify-player-card {
+    background: linear-gradient(135deg, 
+        rgba(0, 212, 255, 0.05) 0%, 
+        rgba(0, 0, 0, 0.3) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.spotify-player-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(0, 212, 255, 0.05),
+        transparent
+    );
+    transform: rotate(45deg);
+    animation: spotify-shine 3s infinite;
+}
+
+@keyframes spotify-shine {
+    0%, 100% { transform: rotate(45deg) translateX(-100%); }
+    50% { transform: rotate(45deg) translateX(100%); }
+}
+
+.spotify-player-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.15);
+}
+
+.spotify-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.spotify-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(0, 212, 255, 0.2);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #00d4ff;
+}
+
+.spotify-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #00d4ff;
+    margin: 0;
+}
+
+.spotify-embed {
+    width: 100%;
+    height: 352px;
+    border-radius: 12px;
+    margin-top: var(--spacing-md);
+}
+
+/* Faceit Launch Card - Монохромный стиль */
+.faceit-launch-card {
+    background: linear-gradient(135deg, 
+        rgba(0, 212, 255, 0.05) 0%, 
+        rgba(0, 0, 0, 0.3) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faceit-launch-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        -45deg,
+        transparent,
+        rgba(0, 212, 255, 0.05),
+        transparent
+    );
+    transform: rotate(-45deg);
+    animation: faceit-pulse 2s infinite;
+}
+
+@keyframes faceit-pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.faceit-launch-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.15);
+}
+
+.faceit-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.faceit-logo {
+    width: 48px;
+    height: 48px;
+}
+
+.faceit-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #00d4ff;
+    margin: 0;
+}
+
+.faceit-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 10px;
+    margin: var(--spacing-md) 0;
+}
+
+.faceit-status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #00d4ff;
+    animation: pulse-cyan 2s infinite;
+}
+
+@keyframes pulse-cyan {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
+    }
+    50% { 
+        box-shadow: 0 0 0 10px rgba(0, 212, 255, 0);
+    }
+}
+
+.faceit-players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: var(--spacing-lg);
+}
+
+.faceit-player-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.faceit-player-item:hover {
+    background: rgba(0, 212, 255, 0.08);
+    transform: translateX(5px);
+}
+
+.faceit-player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.faceit-player-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(0, 212, 255, 0.1));
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #00d4ff;
+}
+
+.faceit-player-name {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.faceit-join-btn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(0, 212, 255, 0.2));
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    border-radius: 8px;
+    color: #00d4ff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.faceit-join-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(0, 212, 255, 0.3));
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+}
+
+/* Training Maps Grid */
+.training-maps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+}
+
+.training-map-card {
+    position: relative;
+    aspect-ratio: 16/10;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.training-map-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, 
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.8) 100%);
+    z-index: 1;
+}
+
+.training-map-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.training-map-card:hover .training-map-image {
+    transform: scale(1.1);
+}
+
+.training-map-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--spacing-lg);
+    z-index: 2;
+}
+
+.training-map-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 8px 0;
+}
+
+.training-map-description {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+}
+
+.training-map-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+}
+
+/* Launch Hub Button */
+.launch-hub-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 40px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.1));
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    border-radius: 12px;
+    color: #00d4ff;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    margin-top: var(--spacing-xl);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.launch-hub-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(0, 212, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.launch-hub-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.launch-hub-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), rgba(0, 212, 255, 0.2));
+    box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .training-hub-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .training-maps-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .spotify-embed {
+        height: 280px;
+    }
+}

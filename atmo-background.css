@@ -1,0 +1,36 @@
+/**
+ * ATMOSPHERIC BACKGROUND STYLING
+ * Canvas-based living system visualization
+ */
+
+#atmo-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.95;
+    will-change: auto;
+}
+
+/* Ensure all content is above background */
+body > *:not(#atmo-canvas) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Performance optimization */
+@supports (backdrop-filter: blur(1px)) {
+    #atmo-canvas {
+        opacity: 0.92;
+    }
+}
+
+/* Fallback for browsers without canvas support */
+@supports (-webkit-transform: translateZ(0)) {
+    #atmo-canvas {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}

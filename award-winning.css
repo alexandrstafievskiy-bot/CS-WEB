@@ -1,0 +1,526 @@
+/* ============================================
+   AWARD-WINNING EXPERIMENTAL WEB EXPERIENCE
+   "Skill as a Living System"
+   Premium • Cinematic • Data-Driven • Emotional
+   ============================================ */
+
+/* ============================================
+   CUSTOM CURSOR - Luxury Swiss Instrument
+   ============================================ */
+
+* {
+    cursor: none !important;
+}
+
+.custom-cursor {
+    position: fixed;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: difference;
+    transition: transform 0.2s cubic-bezier(0.075, 0.82, 0.165, 1),
+                width 0.3s ease,
+                height 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.custom-cursor-dot {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: var(--color-accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10001;
+    transition: transform 0.1s ease;
+}
+
+.custom-cursor.hover {
+    transform: scale(1.5);
+    background: var(--color-accent-dim);
+}
+
+.custom-cursor.click {
+    transform: scale(0.8);
+}
+
+/* ============================================
+   MAGNETIC BUTTONS - Physical Interaction
+   ============================================ */
+
+.magnetic-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 48px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--color-text-primary);
+    text-transform: uppercase;
+    overflow: hidden;
+    backdrop-filter: var(--glass-blur);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    will-change: transform;
+}
+
+.magnetic-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, var(--color-accent-glow), transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.magnetic-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.magnetic-btn:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-accent);
+}
+
+/* ============================================
+   BREATHING MOTION - Living System Feel
+   ============================================ */
+
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.03) translateY(-4px);
+        opacity: 0.6;
+    }
+}
+
+.breathing-element {
+    animation: breathe 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* ============================================
+   GLASS MORPHISM CARDS - Depth Layers
+   ============================================ */
+
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: var(--glass-blur);
+    padding: var(--spacing-md);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-accent-dim),
+        transparent
+    );
+    transition: left 0.7s ease;
+}
+
+.glass-card:hover::before {
+    left: 100%;
+}
+
+.glass-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ============================================
+   PROXIMITY HOVER - Cursor Awareness
+   ============================================ */
+
+.proximity-card {
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.proximity-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--color-accent-dim),
+        transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+.proximity-card:hover::after {
+    opacity: 1;
+}
+
+/* ============================================
+   SCROLL INDICATOR - Kinetic Momentum
+   ============================================ */
+
+.scroll-indicator {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeInScroll 1s ease 2s forwards;
+}
+
+@keyframes fadeInScroll {
+    to {
+        opacity: 1;
+    }
+}
+
+.scroll-indicator-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        var(--color-accent),
+        transparent
+    );
+    animation: scrollLineMove 2s ease-in-out infinite;
+}
+
+@keyframes scrollLineMove {
+    0%, 100% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(20px);
+        opacity: 1;
+    }
+}
+
+.scroll-indicator-text {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+}
+
+/* ============================================
+   HOVER LIGHT DIFFUSION - Soft Glow
+   ============================================ */
+
+.hover-light {
+    position: relative;
+    overflow: hidden;
+}
+
+.hover-light::before {
+    content: '';
+    position: absolute;
+    top: var(--mouse-y, 50%);
+    left: var(--mouse-x, 50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(
+        circle at center,
+        var(--color-accent-glow),
+        transparent 70%
+    );
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.hover-light:hover::before {
+    opacity: 1;
+}
+
+/* ============================================
+   DATA VISUALIZATION - Living Signals
+   ============================================ */
+
+.data-line {
+    position: relative;
+    height: 1px;
+    background: var(--glass-border);
+    overflow: hidden;
+}
+
+.data-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-accent),
+        transparent
+    );
+    animation: dataPulse 3s ease-in-out infinite;
+}
+
+@keyframes dataPulse {
+    0%, 100% {
+        left: -100%;
+    }
+    50% {
+        left: 100%;
+    }
+}
+
+/* ============================================
+   CINEMATIC TEXT - Editorial Typography
+   ============================================ */
+
+.headline-monumental {
+    font-family: var(--font-headline);
+    font-size: clamp(48px, 8vw, 120px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--color-text-primary);
+    margin: 0;
+}
+
+.headline-monumental .accent-word {
+    display: inline-block;
+    background: linear-gradient(
+        135deg,
+        var(--color-accent) 0%,
+        var(--color-text-primary) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-editorial {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.5vw, 20px);
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: -0.01em;
+    color: var(--color-text-secondary);
+    max-width: 65ch;
+}
+
+.text-mono-data {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+    text-transform: uppercase;
+}
+
+/* ============================================
+   CLICK RIPPLE - Subtle Feedback
+   ============================================ */
+
+.ripple-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--color-accent-dim);
+    transform: scale(0);
+    animation: rippleEffect 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes rippleEffect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   PARALLAX LAYERS - Camera Movement
+   ============================================ */
+
+.parallax-slow {
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    will-change: transform;
+}
+
+.parallax-medium {
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    will-change: transform;
+}
+
+.parallax-fast {
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    will-change: transform;
+}
+
+/* ============================================
+   STATS COUNTER - Living Numbers
+   ============================================ */
+
+.stat-display {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: clamp(32px, 5vw, 72px);
+    font-weight: 700;
+    color: var(--color-accent);
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.stat-display::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-accent),
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.stat-display:hover::after {
+    opacity: 1;
+}
+
+/* ============================================
+   BLUR REVEAL - Cinematic Entrance
+   ============================================ */
+
+.blur-reveal {
+    opacity: 0;
+    filter: blur(20px);
+    transform: translateY(40px);
+    transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.blur-reveal.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* ============================================
+   SECTION CONTAINER - Breathing Space
+   ============================================ */
+
+.section-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+    position: relative;
+}
+
+.section-minimal {
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+/* ============================================
+   GRID SYSTEM - Precise Layout
+   ============================================ */
+
+.grid-masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-sm);
+    align-items: start;
+}
+
+.grid-editorial {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+/* ============================================
+   FOCUS STATES - Accessibility Premium
+   ============================================ */
+
+*:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* ============================================
+   SCROLL SNAP - Cinematic Sections
+   ============================================ */
+
+.scroll-snap-container {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 80px;
+}
+
+.scroll-snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+.will-change-transform {
+    will-change: transform;
+}
+
+.will-change-opacity {
+    will-change: opacity;
+}
+
+.gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}

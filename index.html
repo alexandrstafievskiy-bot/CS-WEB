@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS:2 AI Performance System | Skill as a Living System</title>
+    <meta name="description" content="AI-powered experimental platform for Counter-Strike 2 player improvement. Neural network analysis, machine learning predictions, and real-time AI performance tracking for esports excellence.">
+    <!-- Master Design System CSS -->
+    <link rel="stylesheet" href="master-prompt.css">
+    <link rel="stylesheet" href="sections-narrative.css">
+    <link rel="stylesheet" href="motion-interactions.css">
+    <link rel="stylesheet" href="discord-animation.css">
+    <link rel="stylesheet" href="premium-3d-cards.css">
+    <link rel="stylesheet" href="training-hub.css">
+    <link rel="stylesheet" href="td-styles.css">
+    <!-- External Libraries for Advanced Features -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- PREMIUM ADVANCED BACKGROUND -->
+    <canvas id="bg"></canvas>
+
+    <!-- PREMIUM TOP BAR -->
+    <div class="top-bar">
+        <a href="#" class="logo">
+            <div class="logo-mark">CS</div>
+            <div class="logo-text">TEAM</div>
+            <span style="font-family: var(--font-mono); font-size: 9px; color: #00d4ff; margin-left: 8px; padding: 2px 6px; background: rgba(0, 212, 255, 0.1); border-radius: 4px;">AI</span>
+        </a>
+
+        <nav class="top-bar-nav">
+            <a href="#stats" class="nav-link">Performance</a>
+            <a href="#players" class="nav-link">Team</a>
+            <a href="#training" class="nav-link">Training</a>
+            <a href="#analytics" class="nav-link">Analytics</a>
+            <a href="#contact" class="nav-link">Connect</a>
+        </nav>
+
+        <div class="status-indicator">
+            <span class="status-dot"></span>
+            <span>LIVE</span>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="section-hero parallax-slow">
+        <div class="hero-content">
+            <span class="hero-context">// AI-Powered Performance Operating System</span>
+
+            <h1 class="hero-headline">
+                Skill as a<br>
+                <span class="accent">Living System</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                AI-driven experimental platform for Counter-Strike 2 team evolution. 
+                Visualize performance dynamics, training protocols, and competitive growth 
+                through intelligent machine learning analysis and precision-engineered interface.
+            </p>
+            
+            <div class="ai-processing-badge" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 20px; margin-top: 16px;">
+                <div class="ai-pulse" style="width: 8px; height: 8px; background: #00d4ff; border-radius: 50%; animation: pulse 2s ease-in-out infinite;"></div>
+                <span style="font-family: var(--font-mono); font-size: 12px; color: #00d4ff; font-weight: 600;">AI ANALYSIS ACTIVE</span>
+            </div>
+
+            <div class="hero-cta-group">
+                <button class="button-primary button-magnetic">Access Platform</button>
+                <button class="button-secondary button-magnetic">View Documentation</button>
+            </div>
+
+            <!-- Living Statistics -->
+            <div class="stats-grid" style="margin-top: 60px;">
+                <div class="stat-card interactive-element reveal-item" data-3d-card="1" data-rotation="20">
+                    <span class="stat-label">// AI Match Analysis</span>
+                    <div class="stat-value">1,247</div>
+                    <div class="data-line"></div>
+                    <p class="stat-description">Total matches analyzed by AI</p>
+                </div>
+
+                <div class="stat-card interactive-element reveal-item" data-3d-card="1" data-rotation="20">
+                    <span class="stat-label">// ML Predicted Win Rate</span>
+                    <div class="stat-value">67<span style="font-size: 0.6em; color: var(--color-text-muted);">%</span></div>
+                    <div class="data-line"></div>
+                    <p class="stat-description">AI-calculated performance</p>
+                </div>
+
+                <div class="stat-card interactive-element reveal-item" data-3d-card="1" data-rotation="20">
+                    <span class="stat-label">// Neural Network Insights</span>
+                    <div class="stat-value">24.8<span style="font-size: 0.6em; color: var(--color-text-muted);">K</span></div>
+                    <div class="data-line"></div>
+                    <p class="stat-description">AI-tracked eliminations</p>
+                </div>
+            </div>
+
+            <!-- Interactive Skill Growth Chart -->
+            <div class="chart-wrapper glass-surface reveal-item" style="margin-top: 40px; padding: var(--spacing-xl); max-width: 900px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+                    <h3 class="text-headline-md">AI Performance Evolution</h3>
+                    <div style="display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; color: #00d4ff;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <span>REAL-TIME ML ANALYSIS</span>
+                    </div>
+                </div>
+                <div style="position: relative; height: 300px;">
+                    <canvas id="skillChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PERFORMANCE IDENTITY SECTION -->
+    <section id="players" class="section section-players">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-label">// Team Roster</span>
+                <h2 class="section-headline">
+                    Performance <span class="accent">Identity</span>
+                </h2>
+                <p class="section-description">
+                    Four specialized players, unified through AI-powered precision training and real-time machine learning analysis.
+                </p>
+            </div>
+
+            <div class="players-grid">
+                <!-- Player 1 -->
+                <div class="player-card interactive-element reveal-item" data-3d-card="1" data-rotation="25">
+                    <div class="player-header">
+                        <div class="player-avatar">EX</div>
+                        <div>
+                            <h3>-Exttrem</h3>
+                            <p class="player-role">Precision Rifler</p>
+                        </div>
+                    </div>
+                    <div class="metrics-container">
+                        <div class="metric-item">
+                            <span class="metric-label">Efficiency</span>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" style="--value: 87%;"></div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Consistency</span>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" style="--value: 72%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player 2 -->
+                <div class="player-card interactive-element reveal-item" data-3d-card="1" data-rotation="25">
+                    <div class="player-header">
+                        <div class="player-avatar">AN</div>
+                        <div>
+                            <h3>Anyaminet</h3>
+                            <p class="player-role">Aggressive Assault</p>
+                        </div>
+                    </div>
+                    <div class="metrics-container">
+                        <div class="metric-item">
+                            <span class="metric-label">Impact</span>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" style="--value: 91%;"></div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Adaptability</span>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" style="--value: 78%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player 3 -->
+                <div class="player-card interactive-element reveal-item" data-3d-card="1" data-rotation="25">
+                    <div class="player-header">
+                        <div class="player-avatar">FS</div>
+                        <div>
+                            <h3>fisting021</h3>
+                            <p class="player-role">Strategic Support</p>
+                        </div>
+                    </div>
+                    <div class="metrics-container">
+                        <div class="metric-item">
+                            <span class="metric-label">Coordination</span>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" style="--value: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Vision</span>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" style="--value: 88%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player 4 -->
+                <div class="player-card interactive-element reveal-item" data-3d-card="1" data-rotation="25">
+                    <div class="player-header">
+                        <div class="player-avatar">TR</div>
+                        <div>
+                            <h3>tttttaras</h3>
+                            <p class="player-role">Leadership Captain</p>
+                        </div>
+                    </div>
+                    <div class="metrics-container">
+                        <div class="metric-item">
+                            <span class="metric-label">Composure</span>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" style="--value: 94%;"></div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Leadership</span>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill" style="--value: 96%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TRAINING HUB WITH SPOTIFY & FACEIT -->
+    <section id="training" class="section training-hub-section">        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-label">// Training Hub</span>
+                <h2 class="section-headline">
+                    Train <span class="accent">Together</span>
+                </h2>
+                <p class="section-description">
+                    AI-optimized training environment: listen to music, practice on maps, and launch Faceit together
+                </p>
+            </div>
+
+            <div class="training-hub-grid">
+                <!-- Spotify Player -->
+                <div class="spotify-player-card reveal-item" data-3d-card="1" data-rotation="15">
+                    <div class="spotify-header">
+                        <div class="spotify-icon">♫</div>
+                        <h3 class="spotify-title">Training Playlist</h3>
+                    </div>
+                    <p style="color: var(--color-text-muted); margin-bottom: 16px;">Best music for focus and training</p>
+                    <iframe 
+                        class="spotify-embed" 
+                        src="https://open.spotify.com/embed/playlist/37i9dQZF1DX76Wlfdnj7AP?utm_source=generator&theme=0" 
+                        frameBorder="0" 
+                        allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <!-- Faceit Launch -->
+                <div class="faceit-launch-card reveal-item" data-3d-card="1" data-rotation="15">
+                    <div class="faceit-header">
+                        <svg class="faceit-logo" viewBox="0 0 24 24" fill="#FF5500">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                        </svg>
+                        <h3 class="faceit-title">Faceit Hub</h3>
+                    </div>
+                    
+                    <div class="faceit-status">
+                        <div class="faceit-status-dot"></div>
+                        <span style="color: #00d4ff; font-weight: 600;">Team Online</span>
+                    </div>
+                    
+                    <p style="color: var(--color-text-muted); margin: 16px 0;">Launch Faceit and play together with your team</p>
+                    
+                    <div class="faceit-players-list">
+                        <div class="faceit-player-item">
+                            <div class="faceit-player-info">
+                                <div class="faceit-player-avatar">EX</div>
+                                <span class="faceit-player-name">-Exttrem</span>
+                            </div>
+                            <button class="faceit-join-btn" onclick="window.open('https://www.faceit.com', '_blank')">Join</button>
+                        </div>
+                        
+                        <div class="faceit-player-item">
+                            <div class="faceit-player-info">
+                                <div class="faceit-player-avatar">AN</div>
+                                <span class="faceit-player-name">Anyaminet</span>
+                            </div>
+                            <button class="faceit-join-btn" onclick="window.open('https://www.faceit.com', '_blank')">Join</button>
+                        </div>
+                        
+                        <div class="faceit-player-item">
+                            <div class="faceit-player-info">
+                                <div class="faceit-player-avatar">FS</div>
+                                <span class="faceit-player-name">Fwdestroy</span>
+                            </div>
+                            <button class="faceit-join-btn" onclick="window.open('https://www.faceit.com', '_blank')">Join</button>
+                        </div>
+                        
+                        <div class="faceit-player-item">
+                            <div class="faceit-player-info">
+                                <div class="faceit-player-avatar">TR</div>
+                                <span class="faceit-player-name">tttttaras</span>
+                            </div>
+                            <button class="faceit-join-btn" onclick="window.open('https://www.faceit.com', '_blank')">Join</button>
+                        </div>
+                    </div>
+                    
+                    <button class="launch-hub-btn" onclick="window.open('https://www.faceit.com', '_blank')" style="width: 100%; justify-content: center; margin-top: 24px;">
+                        <span>🚀</span>
+                        Launch Faceit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Training Maps -->
+            <div style="margin-top: 40px;">
+                <h3 class="section-headline" style="font-size: 32px; margin-bottom: 32px;">
+                    Training <span class="accent">Maps</span>
+                </h3>
+                
+                <div class="training-maps-grid">
+                    <div class="training-map-card reveal-item" data-3d-card="1" data-rotation="20">
+                        <img class="training-map-image" src="aimbotz.jpg" alt="Aim Training">
+                        <div class="training-map-info">
+                            <h4 class="training-map-name">aimbotz</h4>
+                            <p class="training-map-description">Improve shooting accuracy</p>
+                        </div>
+                    </div>
+                    
+                    <div class="training-map-card reveal-item" data-3d-card="1" data-rotation="20">
+                        <img class="training-map-image" src="fastaimreflex.jpg" alt="Reflex Training">
+                        <div class="training-map-info">
+                            <h4 class="training-map-name">FAST AIM/REFLEX TRAINING</h4>
+                            <p class="training-map-description">Reflex training</p>
+                        </div>
+                    </div>
+                    
+                    <div class="training-map-card reveal-item" data-3d-card="1" data-rotation="20">
+                        <img class="training-map-image" src="https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=800&q=80" alt="Strategy Training">
+                        <div class="training-map-info">
+                            <h4 class="training-map-name">Strategy Zone</h4>
+                            <p class="training-map-description">Strategy practice</p>
+                        </div>
+                    </div>
+                    
+                    <div class="training-map-card reveal-item" data-3d-card="1" data-rotation="20">
+                        <img class="training-map-image" src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800&q=80" alt="Team Coordination">
+                        <div class="training-map-info">
+                            <h4 class="training-map-name">Team Sync</h4>
+                            <p class="training-map-description">Team coordination</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TRAINING PROTOCOL SECTION -->
+    <section id="analytics" class="section parallax-medium">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="section-label">// Knowledge Architecture</span>
+                <h2 class="section-headline">
+                    Training <span class="accent">Protocol</span>
+                </h2>
+                <p class="section-description">
+                    Advanced analytics, tactical frameworks, performance records, and evolution metrics.
+                </p>
+            </div>
+
+            <div class="metrics-container" style="margin-top: 80px;">
+                <div class="metric-item interactive-element reveal-item glass-surface" data-3d-card="1" data-rotation="20">
+                    <span class="metric-label">🤖 AI Analytics</span>
+                    <h3 style="font-size: 20px; margin: 12px 0; color: var(--color-text-primary);">Neural Network Analysis</h3>
+                    <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.6;">
+                        AI-powered real-time metrics tracking, spatial heatmaps, weapon efficiency analysis, and intelligent opponent profiling.
+                    </p>
+                </div>
+
+                <div class="metric-item interactive-element reveal-item glass-surface" data-3d-card="1" data-rotation="20">
+                    <span class="metric-label">🧠 ML Predictions</span>
+                    <h3 style="font-size: 20px; margin: 12px 0; color: var(--color-text-primary);">AI Strategic Positioning</h3>
+                    <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.6;">
+                        Machine learning-based map control strategies, AI utility optimization, predictive rotations, and smart economy management.
+                    </p>
+                </div>
+
+                <div class="metric-item interactive-element reveal-item glass-surface" data-3d-card="1" data-rotation="20">
+                    <span class="metric-label">Performance Records</span>
+                    <h3 style="font-size: 20px; margin: 12px 0; color: var(--color-text-primary);">Competitive History</h3>
+                    <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.6;">
+                        Tournament results, milestone achievements, streak tracking, and historical progression.
+                    </p>
+                </div>
+
+                <div class="metric-item interactive-element reveal-item glass-surface" data-3d-card="1" data-rotation="20">
+                    <span class="metric-label">⚡ AI Forecasting</span>
+                    <h3 style="font-size: 20px; margin: 12px 0; color: var(--color-text-primary);">Intelligent Development</h3>
+                    <p style="font-size: 14px; color: var(--color-text-muted); line-height: 1.6;">
+                        AI-driven growth trajectory analysis, machine learning skill tracking, neural synergy optimization, and predictive forecasting.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- NETWORK CONNECTION SECTION -->
+    <section id="contact" class="section parallax-fast">
+        <div class="section-inner">
+            <span class="section-label">// Community</span>
+            
+            <h2 class="section-headline" style="text-align: center; margin-bottom: 48px;">
+                Join the <span class="accent">Network</span>
+            </h2>
+                
+            <div style="text-align: center;">
+                <a href="https://discord.gg/your-server" target="_blank" class="discord-link" rel="noopener">
+                    <svg class="discord-icon" viewBox="0 0 71 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z" fill="currentColor"/>
+                    </svg>
+                    <span class="discord-label">Join Our Discord</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCROLL INDICATOR -->
+    <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        <div class="scroll-text">Scroll to explore</div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>CS:TEAM</h4>
+                    <p>Real-time performance analysis and training platform for Counter-Strike 2.</p>
+                    <p style="font-size: 12px; color: var(--color-text-faint);">Data updates every 5 minutes</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Navigation</h4>
+                    <a href="#stats">Performance</a>
+                    <a href="#players">Team</a>
+                    <a href="#training">Training Hub</a>
+                    <a href="#analytics">Analytics</a>
+                    <a href="#contact">Connect</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Information</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-text">© 2026 CS:TEAM. Made with precision engineering.</p>
+                <div class="footer-badges">
+                    <span class="badge">LIVE</span>
+                    <span class="badge">REAL-TIME</span>
+                    <span class="badge">AI-POWERED</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MASTER EXPERIENCE ORCHESTRATOR -->
+    <script type="module" src="minimal-wave-background.js"></script>
+    <script src="premium-3d-cards.js"></script>
+    <script src="td-integration.js"></script>
+    <script src="master-experience.js"></script>
+
+    <!-- Legacy support scripts (kept for compatibility) -->
+    <script src="faceit-api.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

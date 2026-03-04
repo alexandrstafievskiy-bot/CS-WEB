@@ -1,0 +1,431 @@
+/**
+ * MASTER MOTION DESIGN & INTERACTIONS
+ * Physical, precise, luxurious interactions
+ * Every motion meaningful
+ */
+
+/* ============================================
+   CUSTOM CURSOR SYSTEM - DISABLED
+   ============================================ */
+
+.cursor-container {
+    display: none !important;
+}
+
+.cursor-ring {
+    display: none !important;
+}
+
+.cursor-dot {
+    display: none !important;
+}
+
+.cursor-ring.active {
+    display: none !important;
+}
+
+/* ============================================
+   HOVER EFFECTS - Proximity Spirit
+   ============================================ */
+
+.hover-light-source {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity var(--duration-quick) var(--ease-smooth);
+}
+
+.card-hover-light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--color-accent-glow), transparent);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--duration-quick) var(--ease-smooth);
+}
+
+.interactive-element:hover .card-hover-light {
+    opacity: 1;
+}
+
+/* ============================================
+   MAGNETIC BUTTONS - Attraction Field
+   ============================================ */
+
+.button-magnetic {
+    position: relative;
+    overflow: hidden;
+    transition: all var(--duration-quick) var(--ease-smooth);
+    will-change: transform;
+}
+
+.button-magnetic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle 200px at var(--attraction-x, 50%) var(--attraction-y, 50%), rgba(0, 212, 255, 0.2), transparent);
+    opacity: 0;
+    transition: opacity var(--duration-quick) var(--ease-smooth);
+    pointer-events: none;
+}
+
+.button-magnetic:hover::before {
+    opacity: 1;
+}
+
+/* ============================================
+   CLICK RIPPLE - Feedback
+   ============================================ */
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-accent-primary), transparent);
+    transform: scale(0);
+    animation: ripple-out 0.6s var(--ease-out-smooth) forwards;
+    pointer-events: none;
+}
+
+@keyframes ripple-out {
+    from {
+        transform: scale(0);
+        opacity: 1;
+    }
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   PARALLAX & DEPTH - Cinematic Scrolling
+   ============================================ */
+
+.parallax-slow {
+    will-change: transform;
+}
+
+.parallax-medium {
+    will-change: transform;
+}
+
+.parallax-fast {
+    will-change: transform;
+}
+
+/* ============================================
+   SCROLL PROGRESS - Kinetic Motion
+   ============================================ */
+
+.scroll-indicator {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    pointer-events: none;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 24px;
+    background: var(--color-accent-primary);
+    opacity: 0;
+    animation: scroll-pulse 2s var(--ease-smooth) infinite;
+    box-shadow: 0 0 8px var(--color-accent-glow);
+}
+
+@keyframes scroll-pulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(6px);
+    }
+}
+
+.scroll-text {
+    position: absolute;
+    bottom: 32px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-sm);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ============================================
+   REVEAL ANIMATIONS - Blur Entrance
+   ============================================ */
+
+.reveal-item {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px);
+}
+
+.reveal-item.in-view {
+    animation: reveal-in 0.8s var(--ease-smooth) forwards;
+}
+
+@keyframes reveal-in {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+/* Stagger effect for lists */
+.reveal-item:nth-child(1) { animation-delay: 0s; }
+.reveal-item:nth-child(2) { animation-delay: 0.1s; }
+.reveal-item:nth-child(3) { animation-delay: 0.2s; }
+.reveal-item:nth-child(4) { animation-delay: 0.3s; }
+.reveal-item:nth-child(5) { animation-delay: 0.4s; }
+
+/* ============================================
+   BREATHING MOTION - Living System
+   ============================================ */
+
+.breathing-element {
+    animation: breathing-life 8s var(--ease-smooth) infinite;
+}
+
+@keyframes breathing-life {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+/* ============================================
+   DATA ANIMATION - Numbers Come Alive
+   ============================================ */
+
+.animate-number {
+    font-family: var(--font-mono);
+    animation: number-breathe 3s var(--ease-smooth) infinite;
+}
+
+@keyframes number-breathe {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Data line animation */
+.data-line {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent-primary), transparent);
+    animation: data-scan 3s var(--ease-smooth) infinite;
+}
+
+@keyframes data-scan {
+    from {
+        opacity: 0;
+        width: 0%;
+    }
+    to {
+        opacity: 1;
+        width: 100%;
+    }
+}
+
+/* ============================================
+   MODAL & LAYER SYSTEM - Premium Depth
+   ============================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 999;
+    opacity: 0;
+    animation: fade-in 0.3s var(--ease-smooth) forwards;
+}
+
+.modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 1000;
+    opacity: 0;
+    animation: modal-in 0.5s var(--ease-spring) forwards;
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* ============================================
+   VIDEO PLAYBACK ENHANCER
+   ============================================ */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    background: var(--surface-1);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.video-container video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(0, 212, 255, 0.1));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-smooth);
+}
+
+.video-container:hover .video-overlay {
+    opacity: 1;
+}
+
+/* ============================================
+   SKELETON LOADER - Premium Loading
+   ============================================ */
+
+.skeleton {
+    background: linear-gradient(90deg, var(--surface-1), var(--surface-2), var(--surface-1));
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ============================================
+   TRANSITION SYSTEM - Page & Section Changes
+   ============================================ */
+
+.page-transition-enter {
+    animation: page-enter 0.6s var(--ease-smooth) forwards;
+}
+
+.page-transition-exit {
+    animation: page-exit 0.6s var(--ease-smooth) forwards;
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes page-exit {
+    from {
+        opacity: 1;
+        filter: blur(0);
+    }
+    to {
+        opacity: 0;
+        filter: blur(5px);
+    }
+}
+
+/* ============================================
+   KINETIC SCROLLING - Momentum Motion
+   ============================================ */
+
+html.kinetic-scroll {
+    scroll-behavior: auto;
+}
+
+/* ============================================
+   GESTURE & TOUCH INTERACTIONS
+   ============================================ */
+
+@media (hover: none) and (pointer: coarse) {
+    .button-primary,
+    .button-secondary,
+    .button-ghost {
+        padding: var(--spacing-lg) var(--spacing-2xl);
+        min-height: 48px;
+    }
+
+    .touch-area {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATION
+   ============================================ */
+
+.gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Dark mode - already applied, but ensuring */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: var(--color-black-deep);
+    }
+}
+
+/* Light mode fallback (respects user preference) */
+@media (prefers-color-scheme: light) {
+    :root {
+        --color-black-deep: #f5f5f5;
+        --color-graphite: #e8e8e8;
+        --color-text-primary: #000000;
+        --color-text-secondary: rgba(0, 0, 0, 0.65);
+        --surface-1: rgba(0, 0, 0, 0.04);
+        --surface-border: rgba(0, 0, 0, 0.1);
+    }
+}

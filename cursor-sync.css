@@ -1,0 +1,270 @@
+/**
+ * Synchronized Cursor and Highlight Styles
+ * Perfect alignment between cursor position and background glow
+ */
+
+:root {
+    --glow-intensity: 1;
+    --cursor-glow-color: #ff6633;
+    --cursor-glow-blur: 20px;
+}
+
+/* Synchronized Cursor Glow Element */
+.cursor-glow-sync {
+    position: fixed;
+    width: 120px;
+    height: 120px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    left: 0;
+    top: 0;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Glow rings */
+.glow-ring {
+    position: absolute;
+    border: 2px solid;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Ring 1 - Inner glow */
+.glow-ring-1 {
+    width: 40px;
+    height: 40px;
+    border-color: rgba(255, 102, 51, 0.8);
+    box-shadow: 0 0 15px rgba(255, 102, 51, 0.6) inset,
+                0 0 20px rgba(255, 102, 51, 0.4);
+    animation: glow-pulse-1 2s ease-in-out infinite;
+}
+
+/* Ring 2 - Middle glow */
+.glow-ring-2 {
+    width: 70px;
+    height: 70px;
+    border-color: rgba(255, 102, 51, 0.5);
+    box-shadow: 0 0 25px rgba(255, 102, 51, 0.3) inset;
+    animation: glow-pulse-2 2.5s ease-in-out infinite;
+}
+
+/* Ring 3 - Outer glow */
+.glow-ring-3 {
+    width: 100px;
+    height: 100px;
+    border-color: rgba(255, 102, 51, 0.3);
+    box-shadow: 0 0 40px rgba(255, 102, 51, 0.15) inset;
+    animation: glow-pulse-3 3s ease-in-out infinite;
+}
+
+/* Center dot */
+.glow-center {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #ff6633;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(255, 102, 51, 0.8),
+                0 0 20px rgba(255, 102, 51, 0.4);
+}
+
+/* Glow animations - pulsing rings */
+@keyframes glow-pulse-1 {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+@keyframes glow-pulse-2 {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1.0);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 0.5;
+    }
+}
+
+@keyframes glow-pulse-3 {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0.2;
+    }
+}
+
+/* Radial glow emanating from cursor */
+.cursor-glow-sync::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, 
+        rgba(255, 102, 51, 0.4) 0%,
+        rgba(255, 102, 51, 0.2) 30%,
+        rgba(255, 102, 51, 0.05) 70%,
+        transparent 100%
+    );
+    border-radius: 50%;
+    filter: blur(20px);
+    opacity: var(--glow-intensity);
+    animation: glow-expand 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Expanding glow animation */
+@keyframes glow-expand {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: calc(var(--glow-intensity) * 0.3);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: calc(var(--glow-intensity) * 0.5);
+    }
+}
+
+/* Subtle trail effect */
+.cursor-glow-sync::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, 
+        rgba(255, 150, 80, 0.3) 0%,
+        transparent 70%
+    );
+    border-radius: 50%;
+    filter: blur(15px);
+    opacity: calc(var(--glow-intensity) * 0.5);
+    pointer-events: none;
+}
+
+/* High motion mode - reduce animations */
+@media (prefers-reduced-motion: reduce) {
+    .glow-ring,
+    .cursor-glow-sync::before,
+    .cursor-glow-sync::after {
+        animation: none !important;
+    }
+    
+    .glow-ring-1 { opacity: 0.8; }
+    .glow-ring-2 { opacity: 0.6; }
+    .glow-ring-3 { opacity: 0.4; }
+}
+
+/* Cursor sync with background visibility */
+@media (max-width: 768px) {
+    .cursor-glow-sync {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .glow-ring-1 {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .glow-ring-2 {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .glow-ring-3 {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+/* Sync indicator (for debugging - add ?debug to URL) */
+.sync-debug-indicator {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 102, 51, 0.5);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255, 102, 51, 0.8);
+    z-index: 10000;
+    display: none;
+    line-height: 1.4;
+}
+
+.sync-debug-indicator.active {
+    display: block;
+}
+
+.sync-debug-label {
+    color: rgba(255, 102, 51, 0.6);
+}
+
+/* Text selection disabling for better cursor appearance */
+::selection {
+    background: rgba(255, 102, 51, 0.3);
+    color: inherit;
+}
+
+::-moz-selection {
+    background: rgba(255, 102, 51, 0.3);
+    color: inherit;
+}
+
+/* Hide text cursor when custom cursor is visible */
+textarea,
+input {
+    cursor: none;
+}
+
+/* Restore cursor for text inputs on focus */
+textarea:focus,
+input:focus {
+    cursor: text;
+}
+
+/* Ensure scrollbar doesn't interfere */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 102, 51, 0.4);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 102, 51, 0.6);
+}
+
+/* Smooth transitions for cursor visibility */
+body {
+    transition: cursor 0.3s ease;
+}

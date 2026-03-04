@@ -1,0 +1,880 @@
+/* ============================================
+   ULTRA UNIQUE WEB DESIGN - CS:TEAM
+   Прорывной дизайн с креативными эффектами
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Premium Dark Palette - Award-winning aesthetic */
+    --color-bg: #000000;
+    --color-graphite: #121212;
+    --color-surface: rgba(26, 26, 26, 0.6);
+    --color-accent: #00d4ff; /* Ледяной синий акцент */
+    --color-accent-glow: rgba(0, 212, 255, 0.2);
+    --color-accent-dim: rgba(0, 212, 255, 0.08);
+    --color-text-primary: #ffffff;
+    --color-text-secondary: rgba(255, 255, 255, 0.7);
+    --color-text-muted: rgba(255, 255, 255, 0.4);
+    
+    /* Typography - Editorial & Monumental */
+    --font-headline: 'Inter Tight', 'Inter', -apple-system, sans-serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Spacing System - Breathing */
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 48px;
+    --spacing-lg: 96px;
+    --spacing-xl: 160px;
+    
+    /* Glass Morphism */
+    --glass-bg: rgba(255, 255, 255, 0.02);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: blur(40px) saturate(180%);
+    
+    /* Shadows - Cinematic Depth */
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.7);
+    --shadow-accent: 0 0 60px var(--color-accent-glow);
+    
+    /* Border Radius - Refined */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background: #000;
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Film Grain Texture - Premium Cinematic Feel */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+}
+
+/* Selection - Premium Accent */
+::selection {
+    background: var(--color-accent-dim);
+    color: var(--color-accent);
+}
+
+/* ============================================
+   WEBGL BACKGROUND
+   ============================================ */
+
+#webgl-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.8;
+}
+
+/* ============================================
+   ORBITAL NAVIGATION - Premium Minimalist
+   ============================================ */
+
+.orbital-nav {
+    position: fixed;
+    top: 50%;
+    right: 48px;
+    transform: translateY(-50%);
+    z-index: 1000;
+}
+
+.orbital-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+}
+
+.orbital-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    background: var(--glass-bg);
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--color-accent);
+    box-shadow: var(--shadow-accent);
+    backdrop-filter: var(--glass-blur);
+    z-index: 10;
+}
+
+.orbital-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--color-text-secondary);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    backdrop-filter: var(--glass-blur);
+}
+
+.orbital-item:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-accent);
+    transform: scale(1.15);
+    color: var(--color-accent);
+}
+
+.orbital-item:hover {
+    border-color: rgba(255, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(255, 0, 0, 0.2);
+    transform: scale(1.1);
+}
+
+.orbital-icon {
+    font-size: 18px;
+}
+
+.orbital-label {
+    font-size: 7px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.orbital-item:hover .orbital-label {
+    opacity: 0.8;
+}
+
+/* ============================================
+   TOP BAR - Минималистичная навигация
+   ============================================ */
+
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+    z-index: 999;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-text {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--color-secondary);
+}
+
+.logo-pulse {
+    display: none; /* Убираем излишний эффект */
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(255, 0, 0, 0.08);
+    border: 1px solid rgba(255, 0, 0, 0.2);
+    border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* ============================================
+   HERO SECTION - Cinematic Premium Experience
+   ============================================ */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    padding-top: 80px;
+}
+
+.hero-content {
+    text-align: left;
+    max-width: 1400px;
+    position: relative;
+}
+
+/* Remove old hero elements */
+.hero-background-pattern,
+.hero-badge,
+.hero-subtitle,
+.typewriter,
+.glitch {
+    display: none;
+}
+
+/* ============================================
+   STATS SECTION - Living Data Visualization
+   ============================================ */
+
+.stats-section {
+    position: relative;
+    z-index: 1;
+    padding: var(--spacing-xl) 0;
+}
+
+/* Remove old stats-3d styles */
+.stats-3d-container,
+.stat-3d-card,
+.stat-3d-inner,
+.stat-3d-card-highlight,
+.stat-icon,
+.stat-value,
+.stat-label,
+.stat-graph,
+.stat-progress,
+.stat-sparkle {
+    display: none !important;
+}
+
+/* ============================================
+   SCROLL INDICATOR - Living Breathing Motion
+   ============================================ */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--color-muted);
+    animation: float 2s ease-in-out infinite;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(180deg, transparent, var(--color-primary));
+    animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+    0%, 100% { transform: scaleY(0.5); opacity: 0.3; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ============================================
+   PLAYERS SECTION - Элегантная секция команды
+   ============================================ */
+
+.stats-section {
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+    padding: 120px 80px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-title {
+    font-family: var(--font-main);
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    background: linear-gradient(180deg, #ffffff 0%, #666666 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+}
+
+.section-decoration {
+    width: 60px;
+    height: 2px;
+    background: var(--color-primary);
+    margin: 0 auto;
+}
+
+.players-asymmetric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   PLAYER CARDS - Premium Glass Morphism Design
+   ============================================ */
+
+.player-card-v2 {
+    position: relative;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    backdrop-filter: var(--glass-blur);
+    overflow: hidden;
+}
+
+.player-card-v2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.player-card-v2:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-accent);
+}
+
+.player-card-v2:hover::before {
+    opacity: 1;
+}
+
+.player-card-glow {
+    display: none;
+}
+
+.player-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.player-avatar-container {
+    position: relative;
+}
+
+.player-avatar {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-graphite));
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-accent);
+}
+
+.avatar-ring {
+    display: none;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    font-family: var(--font-headline);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    color: var(--color-text-primary);
+}
+
+.player-role {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+.player-level {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: var(--color-accent-dim);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 12px;
+    text-transform: uppercase;
+}
+
+.level-value {
+    color: var(--color-accent);
+}
+
+.player-stats-modern {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.stat-modern-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stat-modern-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-modern-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stat-modern-fill {
+    height: 100%;
+    width: var(--value, 0%);
+    background: linear-gradient(90deg, var(--color-primary), #ff6666);
+    border-radius: 2px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-modern-value {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-secondary);
+}
+
+.player-card-number {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03);
+    line-height: 1;
+}
+
+/* ============================================
+   DISCORD SECTION - Чистый элегантный дизайн
+   ============================================ */
+
+.discord-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    padding: 120px var(--spacing-md);
+    min-height: 70vh;
+}
+
+.discord-floating-elements {
+    display: none; /* Убираем floating элементы */
+}
+
+.discord-content {
+    text-align: center;
+    max-width: 700px;
+    position: relative;
+}
+
+.discord-icon-3d {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 32px;
+    color: var(--color-primary);
+    transition: transform 0.3s;
+}
+
+.discord-icon-3d:hover {
+    transform: scale(1.1);
+}
+
+.discord-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-muted);
+    margin: 24px 0 40px;
+}
+
+.discord-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-bottom: 40px;
+}
+
+.discord-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.discord-stat-value {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.discord-stat-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.discord-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: var(--color-primary);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.discord-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 0, 0, 0.3);
+}
+
+.discord-button-arrow {
+    font-size: 18px;
+    transition: transform 0.3s;
+}
+
+.discord-button:hover .discord-button-arrow {
+    transform: translateX(4px);
+}
+
+.discord-button-glow {
+    display: none; /* Убираем glow effect */
+}
+
+/* ============================================
+   DATABASE SECTION - Чистый элегантный дизайн
+   ============================================ */
+
+.database-section {
+    padding: 120px var(--spacing-md);
+    position: relative;
+    z-index: 1;
+}
+
+.database-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.db-card {
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--border-radius);
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.db-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 0, 0, 0.2);
+    box-shadow: var(--shadow-md);
+}
+
+.db-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.db-card:hover .db-icon {
+    opacity: 1;
+}
+
+.db-card h3 {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.db-card p {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ============================================
+   FOOTER - Чистый минималистичный дизайн
+   ============================================ */
+
+.footer {
+    background: var(--color-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 48px var(--spacing-md) 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto 32px;
+}
+
+.footer-col h4 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.footer-col p,
+.footer-col a {
+    font-size: 13px;
+    color: var(--color-muted);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.footer-col a:hover {
+    color: var(--color-primary);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 11px;
+    color: var(--color-muted);
+}
+
+.footer-badges {
+    display: flex;
+    gap: 8px;
+}
+
+.badge {
+    padding: 4px 10px;
+    background: rgba(255, 0, 0, 0.08);
+    border: 1px solid rgba(255, 0, 0, 0.15);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   HOLOGRAPHIC TEXT EFFECT
+   ============================================ */
+
+.holographic {
+    position: relative;
+}
+
+.holo-layer-1,
+.holo-layer-2,
+.holo-layer-3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.holo-layer-1 {
+    color: #ff0000;
+    transform: translateX(calc((var(--holo-x, 0.5) - 0.5) * 3px));
+}
+
+.holo-layer-2 {
+    color: #ffffff;
+}
+
+.holo-layer-3 {
+    color: #00ffff;
+    transform: translateX(calc((var(--holo-x, 0.5) - 0.5) * -3px));
+    opacity: 0.5;
+}
+
+/* ============================================
+   TEXT FRAGMENTATION
+   ============================================ */
+
+.text-fragment {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .orbital-nav { right: 40px; }
+    .players-asymmetric-grid { min-height: 1400px; }
+    .player-card-v2 {
+        position: relative !important;
+        margin: 20px auto;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-bar { padding: 0 30px; }
+    .hero, .stats-section, .discord-section { padding: 80px 30px; }
+    .stats-3d-container { gap: 20px; }
+    .stat-3d-card { width: 100%; max-width: 300px; }
+    .orbital-nav { display: none; }
+    .footer { padding: 40px 30px 20px; }
+    .footer-bottom { flex-direction: column; gap: 20px; }
+}
+
+/* ============================================
+   КАСТОМНЫЙ СКРОЛЛБАР
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+}

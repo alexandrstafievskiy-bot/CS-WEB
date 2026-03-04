@@ -1,0 +1,517 @@
+/**
+ * MASTER PROMPT - AWARD-WINNING EXPERIMENTAL EXPERIENCE
+ * "Skill as a Living System" - CS:2 Performance Community
+ * 
+ * Premium Operating System Aesthetic
+ * Inspired by: Apple, Linear, Nothing, fashion editorials, experimental design
+ * 
+ * Core Principles:
+ * 1. Minimalist, cinematic, data-driven, emotional
+ * 2. Refined typography, depth, motion, silence
+ * 3. Every interaction: physical, precise, luxurious
+ * 4. Dark premium palette, soft gradients, subtle grain
+ * 5. Negative space dominant, data is hero
+ * 6. No gaming neon, no clutter, no fake cyberpunk
+ * 7. Motion slow, breathing, layered with intention
+ * 8. Scroll-as-narrative: storytelling through sections
+ * 9. Every pixel intentional. Every motion meaningful.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* ============================================
+   DESIGN TOKENS - Award-Winning System
+   ============================================ */
+
+:root {
+    /* COLOR PALETTE - Premium Dark, Refined */
+    --color-black-deep: #000000;
+    --color-graphite: #141414;
+    --color-graphite-light: #1a1a1a;
+    --color-charcoal: #232323;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: rgba(255, 255, 255, 0.65);
+    --color-text-muted: rgba(255, 255, 255, 0.35);
+    --color-text-faint: rgba(255, 255, 255, 0.15);
+    
+    /* ACCENT - Single, Refined */
+    --color-accent-primary: #00d4ff; /* Icy Blue - Like technology breathing */
+    --color-accent-secondary: #00b8cc; /* Slightly warmer for depth */
+    --color-accent-glow: rgba(0, 212, 255, 0.15);
+    --color-accent-dim: rgba(0, 212, 255, 0.06);
+    
+    /* SURFACE HIERARCHY - Glass Layers */
+    --surface-1: rgba(18, 18, 18, 0.4);    /* Interactive tops */
+    --surface-2: rgba(20, 20, 20, 0.3);    /* Secondary layers */
+    --surface-3: rgba(15, 15, 15, 0.5);    /* Background layers */
+    --surface-border: rgba(255, 255, 255, 0.08);
+    --surface-border-strong: rgba(255, 255, 255, 0.12);
+    
+    /* BACKDROP - Glass Morphism */
+    --glass-blur: blur(40px) saturate(180%) brightness(1.05);
+    --glass-blur-strong: blur(60px) saturate(200%);
+    --glass-blur-light: blur(20px) saturate(150%);
+    
+    /* SHADOWS - Cinematic Depth */
+    --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.7);
+    --shadow-xl: 0 40px 120px rgba(0, 0, 0, 0.8);
+    --shadow-accent: 0 0 40px rgba(0, 212, 255, 0.15);
+    --shadow-accent-glow: 0 0 80px rgba(0, 212, 255, 0.1);
+    
+    /* TYPOGRAPHY - Editorial & Monumental */
+    --font-headline: 'Inter Tight', 'Inter', -apple-system, sans-serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* TYPOGRAPHY SCALE - Breathing Hierarchy */
+    --fs-display: clamp(48px, 8vw, 96px);
+    --fs-headline-lg: clamp(36px, 6vw, 72px);
+    --fs-headline-md: clamp(28px, 4vw, 48px);
+    --fs-headline-sm: clamp(20px, 3vw, 32px);
+    --fs-body-lg: 18px;
+    --fs-body: 16px;
+    --fs-body-sm: 14px;
+    --fs-mono-lg: 16px;
+    --fs-mono: 14px;
+    --fs-mono-sm: 12px;
+    --fs-label: 11px;
+    
+    /* SPACING - Breathing Room */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+    --spacing-xl: 64px;
+    --spacing-2xl: 96px;
+    --spacing-3xl: 128px;
+    
+    /* RADIUS - Refined Curves */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    
+    /* TIMING - Breathable Easing */
+    --ease-smooth: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-in-smooth: cubic-bezier(0.43, 0.13, 0.23, 0.96);
+    --ease-out-smooth: cubic-bezier(0.23, 0.96, 0.43, 0.13);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    /* DURATIONS - Slow, Intentional */
+    --duration-instant: 150ms;
+    --duration-quick: 250ms;
+    --duration-base: 350ms;
+    --duration-slow: 500ms;
+    --duration-cinematic: 800ms;
+}
+
+/* ============================================
+   GLOBAL RESETS & BASE STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    height: 100%;
+}
+
+body {
+    background: var(--color-black-deep);
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: -0.005em;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100%;
+    height: auto;
+}
+
+/* Ambient glow effect */
+body::after {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0, 212, 255, 0.15) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+    animation: ambient-pulse 8s ease-in-out infinite;
+}
+
+@keyframes ambient-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+/* Film Grain - Luxury Texture */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='5' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+}
+
+/* Selection - Accent Elegance */
+::selection {
+    background: var(--color-accent-dim);
+    color: var(--color-accent-primary);
+}
+
+/* ============================================
+   TYPOGRAPHY SYSTEM - Editorial Excellence
+   ============================================ */
+
+.text-display {
+    font-family: var(--font-headline);
+    font-size: var(--fs-display);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
+}
+
+.text-headline-lg {
+    font-family: var(--font-headline);
+    font-size: var(--fs-headline-lg);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+}
+
+.text-headline-md {
+    font-family: var(--font-headline);
+    font-size: var(--fs-headline-md);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--color-text-primary);
+}
+
+.text-headline-sm {
+    font-family: var(--font-headline);
+    font-size: var(--fs-headline-sm);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+}
+
+.text-body-lg {
+    font-family: var(--font-body);
+    font-size: var(--fs-body-lg);
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: -0.005em;
+}
+
+.text-body {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: -0.005em;
+}
+
+.text-body-sm {
+    font-family: var(--font-body);
+    font-size: var(--fs-body-sm);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0em;
+}
+
+.text-mono-lg {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-lg);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.text-mono {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.text-mono-sm {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.text-label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+/* TEXT UTILITIES */
+
+.text-accent {
+    color: var(--color-accent-primary);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.text-faint {
+    color: var(--color-text-faint);
+}
+
+/* ============================================
+   GLASS MORPHISM - Premium Surface System
+   ============================================ */
+
+.glass-surface {
+    background: var(--surface-1);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-lg);
+}
+
+.glass-surface-sm {
+    background: var(--surface-2);
+    backdrop-filter: var(--glass-blur-light);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md);
+}
+
+.glass-surface-elevated {
+    background: var(--surface-1);
+    backdrop-filter: var(--glass-blur-strong);
+    border: 1px solid var(--surface-border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.glass-surface-interactive {
+    background: var(--surface-1);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-lg);
+    transition: all var(--duration-quick) var(--ease-smooth);
+}
+
+.glass-surface-interactive:hover {
+    border-color: var(--surface-border-strong);
+    box-shadow: var(--shadow-accent);
+}
+
+/* ============================================
+   BUTTONS & INTERACTIONS - Physical Feedback
+   ============================================ */
+
+.button-primary {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--color-accent-primary);
+    color: var(--color-black-deep);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--duration-quick) var(--ease-smooth);
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.2);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.button-primary:hover {
+    transform: translateY(-4px) translateZ(20px) scale(1.05);
+    box-shadow: 
+        0 15px 70px rgba(0, 212, 255, 0.5),
+        0 0 80px rgba(0, 212, 255, 0.3);
+}
+
+.button-primary:active {
+    transform: translateY(-1px) translateZ(10px) scale(1.02);
+}
+
+.button-secondary {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--surface-1);
+    color: var(--color-text-primary);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--duration-quick) var(--ease-smooth);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.button-secondary:hover {
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+    transform: translateY(-3px) scale(1.03);
+}
+
+.button-ghost {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--duration-quick) var(--ease-smooth);
+}
+
+.button-ghost:hover {
+    color: var(--color-accent-primary);
+    border-color: var(--color-accent-primary);
+}
+
+/* ============================================
+   MAGNETIC INTERACTION - Physical Feel
+   ============================================ */
+
+.interactive-magnetic {
+    transition: transform var(--duration-quick) var(--ease-smooth);
+    cursor: pointer;
+}
+
+.interactive-magnetic:hover {
+    transform: scale(1.02) translateY(-1px);
+}
+
+/* ============================================
+   FOCUS & ACCESSIBILITY
+   ============================================ */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+
+.px-lg { padding: 0 var(--spacing-lg); }
+.py-lg { padding: var(--spacing-lg) 0; }
+
+.opacity-50 { opacity: 0.5; }
+.opacity-75 { opacity: 0.75; }
+
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+
+.z-0 { z-index: 0; }
+.z-base { z-index: 1; }
+.z-ui { z-index: 10; }
+.z-modal { z-index: 100; }
+.z-tooltip { z-index: 1000; }
+
+/* ============================================
+   AI INDICATORS & ANIMATIONS
+   ============================================ */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+        box-shadow: 0 0 0 6px rgba(0, 212, 255, 0);
+    }
+}
+
+.ai-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.ai-processing-badge {
+    backdrop-filter: blur(10px);
+    transition: all 0.3s var(--ease-smooth);
+}
+
+.ai-processing-badge:hover {
+    background: rgba(0, 212, 255, 0.15) !important;
+    border-color: rgba(0, 212, 255, 0.5) !important;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    transform: translateY(-2px);
+}

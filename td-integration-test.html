@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TD Visual Integration Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+        }
+        
+        /* TouchDesigner Canvas Container */
+        .td-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.8;
+        }
+        
+        .td-background iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Content Overlay */
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d4ff, #0080ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .stat-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.8);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+        
+        /* Control Panel */
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .control-label {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+        }
+        
+        .control-slider {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            outline: none;
+            appearance: none;
+        }
+        
+        .control-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #00d4ff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #00d4ff, #0080ff);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+        }
+        
+        /* TD Status */
+        .td-status {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff4444;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-dot.connected {
+            background: #00d4ff;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body>
+    <!-- TouchDesigner Background Visual -->
+    <div class="td-background" id="tdBackground">
+        <!-- Option 1: Iframe (if TD has web output) -->
+        <!-- <iframe src="http://localhost:8080/td-output"></iframe> -->
+        
+        <!-- Option 2: Video element (for WebRTC or video file) -->
+        <video id="tdVideo" autoplay muted loop playsinline></video>
+    </div>
+    
+    <!-- Content -->
+    <div class="content">
+        <h1>CS:TEAM</h1>
+        <p style="font-size: 1.2rem; color: rgba(255,255,255,0.7); margin-bottom: 50px;">
+            Performance Visualization System
+        </p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">K/D RATIO</div>
+                <div class="stat-value" id="kdValue">1.5</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">HEADSHOT %</div>
+                <div class="stat-value" id="hsValue">58</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">AVG. DAMAGE</div>
+                <div class="stat-value" id="adrValue">85</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">MATCHES</div>
+                <div class="stat-value" id="matchesValue">247</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Controls -->
+    <div class="controls">
+        <h3 style="margin-bottom: 20px; color: #00d4ff;">TD Controls</h3>
+        
+        <div class="control-group">
+            <label class="control-label">Visual Intensity</label>
+            <input type="range" 
+                   class="control-slider" 
+                   id="intensitySlider" 
+                   min="0" 
+                   max="100" 
+                   value="80">
+        </div>
+        
+        <div class="control-group">
+            <label class="control-label">Particle Density</label>
+            <input type="range" 
+                   class="control-slider" 
+                   id="particleSlider" 
+                   min="0" 
+                   max="100" 
+                   value="50">
+        </div>
+        
+        <div class="control-group">
+            <label class="control-label">Speed</label>
+            <input type="range" 
+                   class="control-slider" 
+                   id="speedSlider" 
+                   min="0" 
+                   max="100" 
+                   value="60">
+        </div>
+        
+        <button onclick="triggerEffect()">Trigger Effect</button>
+    </div>
+    
+    <!-- TD Status -->
+    <div class="td-status">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">TouchDesigner: Connecting...</span>
+    </div>
+    
+    <script>
+        // TouchDesigner WebSocket Connection
+        let ws = null;
+        const WS_URL = 'ws://localhost:9980';
+        
+        function connect() {
+            ws = new WebSocket(WS_URL);
+            
+            ws.onopen = () => {
+                console.log('✅ Connected to TouchDesigner');
+                document.getElementById('statusDot').classList.add('connected');
+                document.getElementById('statusText').textContent = 'TouchDesigner: Connected';
+                
+                // Send initial state
+                sendStats();
+            };
+            
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                handleTDMessage(data);
+            };
+            
+            ws.onerror = (error) => {
+                console.error('❌ WebSocket error:', error);
+            };
+            
+            ws.onclose = () => {
+                console.log('⚠️ Disconnected from TouchDesigner');
+                document.getElementById('statusDot').classList.remove('connected');
+                document.getElementById('statusText').textContent = 'TouchDesigner: Disconnected';
+                
+                // Reconnect after 3 seconds
+                setTimeout(connect, 3000);
+            };
+        }
+        
+        function sendStats() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                const stats = {
+                    type: 'player_stats',
+                    stats: {
+                        kd: parseFloat(document.getElementById('kdValue').textContent),
+                        hs: parseFloat(document.getElementById('hsValue').textContent),
+                        adr: parseFloat(document.getElementById('adrValue').textContent)
+                    }
+                };
+                ws.send(JSON.stringify(stats));
+            }
+        }
+        
+        function sendControl(type, value) {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: 'control',
+                    control: type,
+                    value: value
+                }));
+            }
+        }
+        
+        function handleTDMessage(data) {
+            console.log('📩 Message from TD:', data);
+            
+            if (data.type === 'td_state') {
+                // Update UI with TD state
+                console.log('FPS:', data.fps);
+            }
+        }
+        
+        function triggerEffect() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: 'trigger',
+                    effect: 'burst'
+                }));
+                console.log('💥 Effect triggered');
+            }
+        }
+        
+        // Control sliders
+        document.getElementById('intensitySlider').addEventListener('input', (e) => {
+            sendControl('intensity', e.target.value / 100);
+        });
+        
+        document.getElementById('particleSlider').addEventListener('input', (e) => {
+            sendControl('particles', e.target.value / 100);
+        });
+        
+        document.getElementById('speedSlider').addEventListener('input', (e) => {
+            sendControl('speed', e.target.value / 100);
+        });
+        
+        // Mouse position tracking
+        document.addEventListener('mousemove', (e) => {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                // Throttled mouse update
+                if (!window.mouseThrottle) {
+                    window.mouseThrottle = setTimeout(() => {
+                        ws.send(JSON.stringify({
+                            type: 'mouse_position',
+                            x: e.clientX / window.innerWidth,
+                            y: e.clientY / window.innerHeight
+                        }));
+                        window.mouseThrottle = null;
+                    }, 50);
+                }
+            }
+        });
+        
+        // Animate stats (demo)
+        function animateStats() {
+            setInterval(() => {
+                const kdValue = document.getElementById('kdValue');
+                const currentKD = parseFloat(kdValue.textContent);
+                const newKD = (currentKD + (Math.random() - 0.5) * 0.1).toFixed(1);
+                kdValue.textContent = Math.max(0, newKD);
+                
+                sendStats();
+            }, 3000);
+        }
+        
+        // Initialize
+        connect();
+        animateStats();
+        
+        console.log('🎨 TD Integration Test Page Loaded');
+        console.log('WebSocket URL:', WS_URL);
+        console.log('Make sure TouchDesigner is running with WebSocket server on port 9980');
+    </script>
+</body>
+</html>

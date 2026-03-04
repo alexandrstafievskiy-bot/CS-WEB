@@ -1,0 +1,397 @@
+/* ============================================
+   SCROLL BULLET EFFECT - Пуля попадает в CT
+   ============================================ */
+
+.scroll-bullet-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.scroll-bullet-container.active {
+    opacity: 1;
+}
+
+/* ============================================
+   CT TARGET - Голова Counter-Terrorist
+   ============================================ */
+
+.ct-target {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+}
+
+.ct-head {
+    position: relative;
+    width: 120px;
+    height: 140px;
+    margin: 0 auto;
+    transition: all 0.3s;
+}
+
+.ct-helmet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 70px;
+    background: linear-gradient(135deg, #2C3E50, #34495E);
+    border-radius: 50px 50px 20px 20px;
+    box-shadow: 
+        inset 0 -5px 10px rgba(0,0,0,0.3),
+        0 5px 20px rgba(0,0,0,0.5);
+}
+
+.ct-helmet::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 30px;
+    background: linear-gradient(90deg, #3498DB, #2980B9);
+    border-radius: 20px;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.3);
+}
+
+.ct-helmet::after {
+    content: 'CT';
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.8);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.ct-face {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 90px;
+    background: linear-gradient(180deg, #FDB99B, #F8A67C);
+    border-radius: 40px 40px 35px 35px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.ct-face::before {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 15px;
+    background: #E89070;
+    border-radius: 0 0 20px 20px;
+}
+
+.ct-eyes {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+}
+
+.eye {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #2C3E50;
+    border-radius: 50%;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.eye::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 5px;
+    height: 5px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+}
+
+.eye.left { left: 15px; }
+.eye.right { right: 15px; }
+
+/* Анимация при попадании */
+.ct-target.hit .ct-head {
+    animation: headHit 0.5s ease-out;
+}
+
+@keyframes headHit {
+    0% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(0.95) rotate(-5deg); }
+    50% { transform: scale(1.1) rotate(3deg); }
+    75% { transform: scale(0.9) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+}
+
+.ct-target.hit .ct-helmet {
+    animation: helmetCrack 0.3s ease-out forwards;
+}
+
+@keyframes helmetCrack {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.1); }
+    100% { 
+        transform: translateX(-50%) scale(0.95) translateY(5px);
+        box-shadow: 
+            inset 0 -5px 10px rgba(255,0,0,0.5),
+            0 5px 20px rgba(255,0,0,0.5);
+    }
+}
+
+/* ============================================
+   CROSSHAIR - Прицел
+   ============================================ */
+
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    opacity: 0.6;
+}
+
+.crosshair-line {
+    position: absolute;
+    background: #ff0000;
+    box-shadow: 0 0 10px rgba(255,0,0,0.8);
+}
+
+.crosshair-line.h {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    transform: translateY(-50%);
+}
+
+.crosshair-line.v {
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+.ct-target.hit .crosshair {
+    animation: crosshairHit 0.3s ease-out;
+}
+
+@keyframes crosshairHit {
+    0% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.5); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2); }
+}
+
+/* ============================================
+   BULLET - Пуля
+   ============================================ */
+
+.bullet {
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 40px;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bullet-body {
+    width: 10px;
+    height: 40px;
+    background: linear-gradient(180deg, #FFD700, #FFA500, #FF6347);
+    border-radius: 5px 5px 0 0;
+    box-shadow: 
+        0 0 20px rgba(255,215,0,0.8),
+        inset 0 -5px 10px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.bullet-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 15px;
+    background: #C0C0C0;
+    border-radius: 4px 4px 0 0;
+}
+
+.bullet-body::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 8px;
+    background: #8B7355;
+    border-radius: 0 0 6px 6px;
+}
+
+.bullet-trail {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 0;
+    background: linear-gradient(180deg, rgba(255,215,0,0.8), transparent);
+    transition: height 0.3s;
+}
+
+.bullet.fired .bullet-trail {
+    height: 100px;
+}
+
+.bullet.fired {
+    bottom: calc(50% - 80px);
+    filter: blur(0);
+    animation: bulletFire 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes bulletFire {
+    0% { bottom: -100px; opacity: 0; }
+    20% { opacity: 1; }
+    100% { bottom: calc(50% - 80px); }
+}
+
+.bullet.hit {
+    animation: bulletHit 0.2s ease-out forwards;
+}
+
+@keyframes bulletHit {
+    0% { opacity: 1; transform: translateX(-50%) scale(1); }
+    100% { opacity: 0; transform: translateX(-50%) scale(0.5) translateY(-20px); }
+}
+
+/* ============================================
+   BLOOD CANVAS - Кровавые эффекты
+   ============================================ */
+
+.blood-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ============================================
+   RED FLASH - Красная вспышка при попадании
+   ============================================ */
+
+.red-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(196,30,58,0.4), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.red-flash.active {
+    opacity: 1;
+    animation: flashPulse 0.5s ease-out;
+}
+
+@keyframes flashPulse {
+    0% { opacity: 0; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.2); }
+}
+
+/* ============================================
+   KILL FEED - Уведомление о убийстве
+   ============================================ */
+
+.kill-notification {
+    position: fixed;
+    top: 100px;
+    right: -400px;
+    background: rgba(0,0,0,0.9);
+    border: 2px solid #C41E3A;
+    border-radius: 10px;
+    padding: 15px 25px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+    z-index: 10001;
+    transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 10px 40px rgba(196,30,58,0.5);
+}
+
+.kill-notification.show {
+    right: 30px;
+}
+
+.kill-notification .killer {
+    color: #3498DB;
+    font-weight: 700;
+}
+
+.kill-notification .weapon {
+    color: #FFD700;
+    margin: 0 10px;
+}
+
+.kill-notification .victim {
+    color: #E63946;
+    font-weight: 700;
+}
+
+.kill-notification .headshot-icon {
+    color: #ff0000;
+    font-size: 20px;
+    margin-left: 10px;
+    animation: headshot-pulse 0.5s ease-in-out;
+}
+
+@keyframes headshot-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .ct-target {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .ct-head {
+        transform: scale(0.8);
+    }
+}
